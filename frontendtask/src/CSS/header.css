@@ -1,0 +1,197 @@
+/* header.css - Updated styles */
+.main-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: calc(100% - 260px); /* Adjust for sidebar width */
+  margin-left: 260px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90px;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Shift header content when sidebar is present */
+.App.with-sidebar .main-header {
+  padding-left: 240px;
+}
+
+body {
+  padding-top: 60px; /* prevents overlap with fixed header */
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.profile-btn:hover {
+  background: #f3f4f6;
+}
+
+.avatar {
+  width: 40px; /* Set the width of the avatar container */
+  height: 40px; /* Set the height of the avatar container */
+  border-radius: 50%; /* Make the container circular */
+  overflow: hidden; /* Ensure the image does not overflow the container */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f4f6; /* Optional: Add a background color for fallback */
+}
+
+.avatar-img {
+  width: 100%; /* Make the image fill the container */
+  height: 100%; /* Make the image fill the container */
+  object-fit: cover; /* Ensure the image is cropped to fit the container */
+  border-radius: 50%; /* Ensure the image itself is circular */
+}
+
+.profile-meta {
+  text-align: left;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.25;
+}
+
+.user-email {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 24px;
+  width: 240px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+}
+
+.profile-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.profile-menu-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.profile-menu-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.profile-menu-email {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.profile-menu-items {
+  padding: 8px 0;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  color: #374151;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-radius: 6px;
+  margin: 0 4px;
+}
+
+.profile-menu-item:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.profile-menu-item svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+  color: #6b7280;
+}
+
+.profile-menu-item.danger {
+  color: #dc2626;
+}
+
+.profile-menu-item.danger:hover {
+  background-color: #fef2f2;
+}
+
+.profile-menu-item.danger svg {
+  color: #dc2626;
+}
+
+/* Divider between menu items */
+.profile-menu-divider {
+  height: 1px;
+  background-color: #f3f4f6;
+  margin: 8px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .profile-meta {
+    display: none;
+  }
+  
+  .main-header {
+    padding: 12px 16px;
+  }
+  
+  .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+  
+  /* Reset sidebar-induced left padding on small screens */
+  @media (max-width: 820px) {
+    .App.with-sidebar .main-header {
+      padding-left: 16px;
+    }
+  }
+}

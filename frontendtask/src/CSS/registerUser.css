@@ -1,0 +1,363 @@
+/* Page layout */
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+  position: relative;
+}
+
+/* Content wrapper - adds proper spacing for sidebar */
+.content-wrapper {
+  margin-left: 260px; /* Same as sidebar width */
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-page .content-wrapper {
+  margin-left: 260px;
+  padding: 20px 32px;
+  width: calc(100% - 260px);
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+}
+
+/* Card container */
+.form-card {
+  max-width: 800px;
+  width: 100%;
+  margin: 80px auto 40px;
+  padding: 32px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.register-page .form-card {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 32px 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.register-page .register-form-card {
+  width: 100%;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 32px 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Form title styles */
+.form-card h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.register-page .form-card h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.register-page .register-form-card h2 {
+  font-size: 24px;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.form-card .muted {
+  color: #6b7280;
+  margin-bottom: 32px;
+}
+
+.register-page .form-card .muted {
+  color: #6b7280;
+  margin-bottom: 32px;
+}
+
+.register-page .register-muted {
+  color: #6b7280;
+  margin-bottom: 32px;
+}
+
+/* Form grid layout */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.register-page .form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.register-page .register-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Form row styling */
+.form-row {
+  margin-bottom: 4px;
+}
+
+.register-page .form-row {
+  margin-bottom: 4px;
+}
+
+.register-page .register-form-row {
+  margin-bottom: 4px;
+}
+
+.form-row span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.register-page .form-row span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.register-page .register-form-row span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* Form inputs */
+.form-row input,
+.form-row select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.register-page .form-row input,
+.register-page .form-row select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.register-page .register-form-row input,
+.register-page .register-form-row select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.register-page .form-row input:focus,
+.register-page .form-row select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.register-page .register-form-row input:focus,
+.register-page .register-form-row select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.register-page .form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.register-page .register-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* Button Styles */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.register-page .btn.primary {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.register-page .register-btn.register-primary {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn.primary:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+.register-page .btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.register-page .btn.primary:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+.register-page .register-btn.register-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.register-page .register-btn.register-primary:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.alert.success {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.alert.error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.register-page .alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.register-page .alert.success {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.register-page .alert.error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.register-page .register-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.register-page .register-alert.register-success {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.register-page .register-alert.register-error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Responsive Layouts */
+@media (max-width: 1200px) {
+  .form-card {
+    max-width: 800px;
+    padding: 28px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 16px;
+  }
+  
+  .form-card {
+    margin: 20px auto;
+    padding: 24px;
+  }
+}

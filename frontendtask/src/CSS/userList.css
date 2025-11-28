@@ -1,0 +1,436 @@
+/* --- Users table / hero styles --- */
+.users-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.hero-left h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hero-left .muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Table Container */
+.table-container {
+  width: 95%;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Expand users container to fill space between sidebar and right edge,
+   and make the table wider while keeping responsive behaviour. */
+.table-container,
+.users-hero + .table-container {
+  /* leave room for fixed sidebar (260px) + small left gutter (20-40px) */
+  margin: 20px 20px 40px 280px;        /* adjust left offset if your sidebar width differs */
+  width: calc(100% - 300px);           /* 280 left offset + 20 right gutter */
+  max-width: none;
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+  transition: width 0.2s ease, margin 0.2s ease;
+}
+
+/* Enhanced table styles */
+.users-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  max-width: 100%;
+  table-layout: auto; /* let columns size naturally */
+  font-size: 15px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.users-table thead th {
+  background: #f8fafc;
+  padding: 16px 20px;
+  text-align: left;
+  color: #374151;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid #e5e7eb;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.users-table tbody td {
+  padding: 16px 20px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  transition: background-color 0.2s;
+}
+
+/* make cells use more horizontal space for a clean appearance */
+.users-table thead th,
+.users-table tbody td {
+  padding: 18px 22px;
+}
+
+.users-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+/* Specific column styles */
+.users-table th:first-child,
+.users-table td:first-child {
+  border-left: 1px solid #e5e7eb;
+}
+
+.users-table th:last-child,
+.users-table td:last-child {
+  border-right: 1px solid #e5e7eb;
+}
+
+/* Enhanced Register Button */
+.btn.primary {
+  background: #4f46e5;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn.primary:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.1), 
+              0 2px 4px -1px rgba(79, 70, 229, 0.06);
+}
+
+.btn.primary:active {
+  transform: translateY(0);
+}
+
+/* Ensure create button looks consistent with other buttons and stays spaced */
+.hero-actions .btn.primary {
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* Enhanced search input */
+.hero-actions input {
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 240px;
+  transition: all 0.2s;
+}
+
+.hero-actions input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Enhanced badge styles */
+.badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.badge-admin {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.badge-user {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #e0e7ff;
+}
+
+/* Enhanced action buttons */
+.users-table .btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.users-table .btn-delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+}
+
+.users-table .btn-delete:hover {
+  background: #dc2626;
+}
+
+/* Enhanced delete button */
+.btn.danger {
+  background: #ef4444;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn.danger:hover {
+  background: #dc2626;
+}
+
+/* Zebra striping for better visibility */
+.users-table tbody tr:nth-child(even) td {
+  background: #f9fafb;
+}
+
+.users-table tbody tr:nth-child(even):hover td {
+  background: #f3f4f6;
+}
+
+/* Wider users layout and increased height — targets only the users section (safe for other components) */
+.users-hero + .table-container {
+  width: 84%;               /* wider layout */
+  max-width: 1100px;       /* keep it from stretching too far on very large screens */
+  margin: 0 auto 40px;
+  padding: 28px;           /* a bit more breathing room */
+  min-height: 520px;       /* increased height for a taller look */
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); /* slightly stronger shadow for depth */
+  transition: width 0.2s ease, padding 0.2s ease;
+}
+
+/* Make it responsive so other pages/components aren't affected on small screens */
+@media (max-width: 1400px) {
+  .users-hero + .table-container {
+    width: 92%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .users-hero + .table-container {
+    width: 96%;
+    padding: 18px;
+    min-height: auto;
+  }
+}
+
+/* small responsive adjustment so hero actions wrap nicely */
+@media (max-width: 720px) {
+  .users-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .hero-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* Enhanced Toast Notification Styles */
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  min-width: 300px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+              0 5px 10px -5px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #ef4444;
+  transform: translateX(120%);
+  animation: slideIn 0.4s ease forwards;
+  z-index: 1000;
+}
+
+.toast-notification.success {
+  border-left-color: #10b981;
+}
+
+.toast-notification.error {
+  border-left-color: #ef4444;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toast-message {
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #ef4444;
+}
+
+.toast-icon.success {
+  color: #10b981;
+}
+
+.toast-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.toast-close:hover {
+  color: #4b5563;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.toast-notification.hide {
+  animation: slideOut 0.4s ease forwards;
+}
+
+/* Toast container to properly position notifications */
+.toast-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+/* Custom Toast Styles */
+.custom-toast {
+  position: fixed;
+  top: calc(70px + 10%); /* Adjusted to move below the header */
+  left: 50%;
+  transform: translate(-50%, 0); /* Removed vertical centering */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 400px;
+  z-index: 1000;
+}
+
+.delete-toast-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.delete-toast-content p {
+  font-size: 16px;
+  color: #333333;
+  text-align: center;
+}
+
+.delete-toast-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.confirm-btn {
+  background: #6E8CFB;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.confirm-btn:hover {
+  background: #5561D1;
+}
+
+.cancel-btn {
+  background: #FF4D4D;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #FF3333;
+}
+
+/* Hide vertical scrollbar visually on users page while keeping scrolling functional */
+html, body, .page, .table-container {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none; /* Firefox */
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.page::-webkit-scrollbar,
+.table-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+/* If you prefer to only hide scrollbar inside the table container, remove html/body/.page from the selector above and keep .table-container only. */

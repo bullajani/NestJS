@@ -1,0 +1,120 @@
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+  display: flex;
+}
+
+.content-wrapper {
+  /* move content closer to the fixed sidebar (adjust left offset to match your sidebar width) */
+  margin-left: -280px;                /* set to your sidebar width + small gap (e.g. 260-280px) */
+  padding: 20px 32px;
+  width: calc(100% - 280px);         /* subtract same left offset so content fills remaining space */
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+  box-sizing: border-box;
+}
+
+.admin-welcome-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.welcome-header h2 {
+  font-size: 24px;
+  color: #1e293b;
+  margin: 0;
+}
+
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.welcome-content {
+  color: #475569;
+}
+
+.welcome-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.stat-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.stat-card h3 {
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.stat-card p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    margin-left: 0;
+    width: 100%;
+    padding: 16px;
+  }
+  
+  .welcome-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .quick-stats {
+    grid-template-columns: 1fr;
+  }
+}

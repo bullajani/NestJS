@@ -1,0 +1,338 @@
+/* --- Admin list styles (match users list) --- */
+
+/* Page spacing to clear fixed header */
+.page-content {
+  padding-top: 80px;
+  width: 1000px;
+  margin-right: 100px;
+}
+
+/* Main card / container */
+.table-container {
+  width: 98%;  /* Increased from 95% */
+  /* max-width: 1600px;   */
+  margin: 0 auto 40px;
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  min-height: 520px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Hero (title + actions) */
+.users-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.hero-left h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hero-left .muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+/* Actions (search + button) - Updated to match UserList */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* Increased from 12px */
+}
+
+.hero-actions input {
+  padding: 10px 16px;
+  border: 1px solid #e6eef6;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 240px;  /* Adjusted to match register button */
+  background: #fafbfd;
+  transition: all 0.2s ease;
+}
+
+/* Enhanced Register Button - Matching UserList style */
+.hero-actions .btn.primary {
+  padding: 10px 16px;
+  width: 240px;  /* Made same as search input */
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.hero-actions .btn.primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+}
+
+.hero-actions .btn.primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+/* Table */
+.users-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  background: transparent;
+}
+
+.users-table thead th {
+  background: #f8fafc;
+  padding: 16px 20px;
+  text-align: left;
+  color: #374151;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid #e5e7eb;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.users-table tbody td {
+  padding: 16px 20px;
+  border: 1px solid #eaeef2;
+  background: white;
+  transition: background-color .14s;
+}
+
+.users-table tbody tr:hover td {
+  background: #fbfdff;
+}
+
+/* Empty row */
+.empty-message {
+  text-align: center;
+  padding: 28px;
+  color: #6b7280;
+}
+
+/* Badges (role) */
+.badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.badge-admin {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fde3c9;
+}
+
+/* Buttons (reuse existing .btn, .primary, .danger in global css) */
+/* Provide small tweaks if missing */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn.primary {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+}
+
+.btn.danger, .btn.danger:focus {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* Nice centered/wider toast UI similar to users list */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  min-width: 360px;
+  max-width: calc(100% - 48px);
+  padding: 0;
+  z-index: 1400;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* The visible toast card */
+.toast-notification {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 30px rgba(2,6,23,0.08), 0 6px 12px rgba(2,6,23,0.04);
+  border-left: 4px solid #ef4444; /* error style by default */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: toastSlideIn .34s cubic-bezier(.16,.84,.44,1) both;
+}
+
+/* When showing a success toast (optional) */
+.toast-notification.success { border-left-color: #10b981; }
+
+/* Content & actions */
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.toast-icon {
+  font-size: 20px;
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+
+.toast-message {
+  margin: 0;
+  font-size: 15px;
+  color: #111827;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.toast-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* action button overrides inside toast */
+.toast-actions .btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.toast-actions .btn:not(.danger) {
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Animations */
+@keyframes toastSlideIn {
+  from { transform: translateX(14px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsiveness: smaller screens place toast full width bottom-ish */
+@media (max-width: 1400px) {
+  .table-container {
+    width: 96%;
+    max-width: 1400px;
+  }
+  
+  .hero-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .table-container {
+    width: 94%;
+    padding: 24px;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-actions input,
+  .hero-actions .btn.primary {
+    width: 100%;
+  }
+}
+
+/* Custom Toast Styles */
+.custom-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 400px;
+  z-index: 1000;
+}
+
+.delete-toast-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.delete-toast-content p {
+  font-size: 16px;
+  color: #333333;
+  text-align: center;
+}
+
+.delete-toast-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.confirm-btn {
+  background: #6E8CFB;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.confirm-btn:hover {
+  background: #5561D1;
+}
+
+.cancel-btn {
+  background: #FF4D4D;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #FF3333;
+}

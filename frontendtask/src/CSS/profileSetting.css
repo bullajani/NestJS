@@ -1,0 +1,579 @@
+/* =============== PAGE LAYOUT =============== */
+.page {
+  display: flex;
+  background-color: #f4f6f8;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Fixed header on top */
+.page > div:first-child {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 950px;
+  z-index: 1100;
+}
+
+/* Sidebar */
+.admin-navbar {
+  position: fixed;
+  top: 64px; /* same as header height */
+  left: 0;
+  height: calc(100vh - 64px);
+  width: 260px;
+  background: linear-gradient(180deg, #0f172a, #1e293b);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+/* =============== PROFILE CARD =============== */
+.form-card {
+  flex: 1;
+  margin-left: 0;
+  margin-top: 120px;
+  margin-right: 0;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 40px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+  /* width: 100%; */
+  max-width: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-card:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 20px 60px -10px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+/* Enhanced Headings */
+.form-card h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+
+.form-card p {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+/* =============== FORM =============== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.form-row span {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+/* Inputs */
+.form-row input[type="file"],
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="password"] {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #f9fafb;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-row input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  background: #fff;
+  outline: none;
+}
+
+/* Profile Image Preview */
+.form-row img {
+  margin-top: 8px;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* =============== BUTTON =============== */
+.btn.primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease-in-out, transform 0.15s ease;
+}
+
+.btn.primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* =============== ALERTS =============== */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.alert.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Password toggle icon */
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+.icon-btn:hover {
+  color: #374151;
+}
+
+/* =============== PROFILE SETTINGS =============== */
+.profile-settings-container {
+  padding: 24px;
+  width: calc(100% - 260px);
+  margin: 0 20px 0 260px;
+  box-sizing: border-box;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 24px;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.form-group input {
+  width: 350px;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.form-group input:hover {
+  border-color: #d1d5db;
+}
+
+.form-group input:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Profile Image Upload Section */
+.profile-image-upload {
+  margin-bottom: 32px;
+}
+
+.choose-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.choose-file-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.choose-file-btn:active {
+  background: #e5e7eb;
+}
+
+.file-info {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.profile-preview {
+  margin-top: 16px;
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.profile-preview:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.profile-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.update-profile-btn {
+  background: #4f46e5;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.update-profile-btn:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+
+.update-profile-btn:active {
+  transform: translateY(0);
+}
+
+/* basic scoped styles for profile page */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 24px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.04);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.profile-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+}
+
+.form-row {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.pfp-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pfp-preview {
+  width: 88px;
+  height: 88px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* password input with show button */
+.password-row .password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* make room for the icon on the right */
+.password-row .password-input input {
+  width: 100%;
+  padding-right: 44px;
+  box-sizing: border-box;
+}
+
+/* positioned eye toggle inside input */
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #6b7280;
+  transition: color 0.15s ease, background 0.12s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus {
+  color: #374151;
+  background: rgba(0,0,0,0.03);
+  outline: none;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  stroke: currentColor;
+}
+
+/* =============== RESPONSIVE =============== */
+@media (max-width: 1024px) {
+  .form-card {
+    margin-left: 240px;
+    margin-top: 110px;
+    padding: 30px;
+    max-width: calc(100% - 260px);
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-grid {
+    padding: 18px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-navbar {
+    display: none;
+  }
+  .form-card {
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-top: 110px;
+    width: calc(100% - 40px);
+  }
+  .profile-settings-container {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-card {
+    padding: 20px;
+    margin-top: 90px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+
+/* =============================== */
+/* FINAL UNIFORM INPUT + EYE ICON FIX */
+/* =============================== */
+
+.profile-card .form-row input[type="text"],
+.profile-card .form-row input[type="email"],
+.profile-card .form-row input[type="password"],
+.profile-card .form-row input[type="file"],
+.profile-card .form-row .password-input input {
+  width: 350px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fbfdff;
+  border: 1px solid #e6e9ef;
+  font-size: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.password-input {
+  position: relative;
+  width: 350px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.password-input input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #6b7280;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+  z-index: 2;
+}
+
+.password-toggle:hover,
+.password-toggle:focus {
+  color: #111827;
+  background: rgba(17, 24, 39, 0.05);
+  outline: none;
+}
+
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+/* UNIFORM INPUT WIDTH + PASSWORD ICON (override duplicates) */
+.form-card .form-row input[type="text"],
+.form-card .form-row input[type="email"],
+.form-card .form-row input[type="password"],
+.form-card .form-row input[type="file"],
+.profile-card .form-row input[type="text"],
+.profile-card .form-row input[type="email"],
+.profile-card .form-row input[type="password"],
+.profile-card .form-row input[type="file"],
+.profile-settings-container input[type="text"],
+.profile-settings-container input[type="email"],
+.profile-settings-container input[type="password"],
+.profile-settings-container input[type="file"],
+.form-group input,
+.form-row input {
+  width: 350px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fbfdff;
+  border: 1px solid #e6e9ef;
+  font-size: 14px;
+}
+
+/* password wrapper should match the same width so toggle aligns */
+.password-input,
+.profile-card .password-input,
+.form-card .password-input {
+  position: relative;
+  width: 350px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* leave room for the eye icon */
+.password-input input {
+  padding-right: 46px !important;
+}
+
+/* place eye icon inside the input */
+.password-toggle {
+  position: absolute !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #6b7280;
+  z-index: 20;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* responsive fallback: let inputs fill container on small screens */
+@media (max-width: 600px) {
+  .form-card .form-row input,
+  .profile-card .form-row input,
+  .profile-settings-container input,
+  .password-input {
+    width: 100% !important;
+  }
+}
